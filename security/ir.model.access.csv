@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_training_student_user,training.student.user,model_training_student,,1,1,1,1
+access_training_trainer_user,training.trainer.user,model_training_trainer,,1,1,1,1
+access_training_course_user,training.course.user,model_training_course,,1,1,1,1
+access_training_enrollment_user,training.enrollment.user,model_training_enrollment,,1,1,1,1
