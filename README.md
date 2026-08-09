@@ -30,13 +30,3 @@ La documentation détaillée est découpée en 3 parties dans le dossier `docs/`
 2. [👤 Guide Utilisateur](docs/user-guide.md) — Prise en main de l'interface, gestion des données et scénario d'utilisation complet.
 
 ---
-
-## 🚀 Démarrage rapide
-
-```bash
-# 1. Activer l'environnement virtuel
-source ~/odoo-dev/odoo-venv/bin/activate
-
-# 2. Lancer Odoo
-cd ~/odoo-dev/odoo
-python odoo-bin -c ~/odoo-dev/odoo.conf
