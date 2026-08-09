@@ -327,16 +327,6 @@ http_port = 8069
 
 Remplacer `YOUR_USERNAME` par le nom de l'utilisateur Ubuntu.
 
-Par exemple :
-
-```ini
-[options]
-admin_passwd = admin
-db_user = firdaous
-addons_path = /home/firdaous/odoo-dev/odoo/addons,/home/firdaous/odoo-dev/custom-addons
-http_port = 8069
-```
-
 ---
 
 ## 14. Initialisation de la base de données
@@ -357,12 +347,6 @@ Initialiser la base :
 
 ```bash
 python odoo-bin -c ~/odoo-dev/odoo.conf -d YOUR_USERNAME -i base
-```
-
-Exemple :
-
-```bash
-python odoo-bin -c ~/odoo-dev/odoo.conf -d firdaous -i base
 ```
 
 ---
@@ -402,13 +386,22 @@ VS Code se connectera à l'environnement Ubuntu via WSL.
 
 ## 17. Installation du module Training Center
 
-Le module personnalisé doit être placé dans :
+Créer le dossier dédié aux modules personnalisés :
 
-```text
-~/odoo-dev/custom-addons/
+```bash
+mkdir -p ~/odoo-dev/custom-addons
+cd ~/odoo-dev/custom-addons
 ```
 
-Structure :
+Cloner le dépôt du module **Training Center** :
+
+```bash
+git clone URL_DE_VOTRE_DEPOT_GIT.git
+```
+
+*(Remplacer `URL_DE_VOTRE_DEPOT_GIT.git` par l'URL officielle de votre dépôt Git).*
+
+Vérifier la structure du projet :
 
 ```text
 custom-addons/
@@ -420,17 +413,21 @@ custom-addons/
     └── views/
 ```
 
-Le chemin des modules personnalisés doit être ajouté à `addons_path` dans `odoo.conf`.
+Assurez-vous que le chemin vers vos modules personnalisés est bien inclus dans le fichier `~/odoo-dev/odoo.conf` :
 
-Redémarrer Odoo après la modification.
+```ini
+addons_path = /home/YOUR_USERNAME/odoo-dev/odoo/addons,/home/YOUR_USERNAME/odoo-dev/custom-addons
+```
 
-Dans Odoo :
+Redémarrer Odoo pour appliquer la configuration.
 
-1. Ouvrir **Apps**
-2. Activer le mode développeur si nécessaire
+Dans l'interface web d'Odoo :
+
+1. Aller dans **Apps**
+2. Activer le mode développeur (dans Settings/Paramètres si nécessaire)
 3. Cliquer sur **Update Apps List**
 4. Rechercher `Training Center`
-5. Installer le module
+5. Cliquer sur **Install**
 
 ---
 
