@@ -5,11 +5,11 @@
         <field name="name">training.course.list</field>
         <field name="model">training.course</field>
         <field name="arch" type="xml">
-            <list>
+            <list string="Courses">
                 <field name="name"/>
                 <field name="trainer_id"/>
-                <field name="duration"/>
-                <field name="active"/>
+                <field name="duration" string="Duration (hrs)"/>
+                <field name="active" widget="boolean_toggle"/>
             </list>
         </field>
     </record>
@@ -18,18 +18,56 @@
         <field name="name">training.course.form</field>
         <field name="model">training.course</field>
         <field name="arch" type="xml">
-            <form>
+            <form string="Course">
                 <sheet>
+                    <div class="oe_title">
+                        <label for="name" class="oe_edit_only"/>
+                        <h1><field name="name" placeholder="e.g. MERN Stack Web Development"/></h1>
+                    </div>
                     <group>
-                        <field name="name"/>
-                        <field name="trainer_id"/>
-                        <field name="duration"/>
-                        <field name="active"/>
+                        <group>
+                            <field name="trainer_id" options="{'no_create_edit': True}"/>
+                            <label for="duration"/>
+                            <div class="o_row">
+                                <field name="duration"/>
+                                <span class="text-muted ms-2">Hours</span>
+                            </div>
+                        </group>
                     </group>
+                    <notebook>
+                        <!-- Tab 1: Scheduled Sessions -->
+                        <page string="Sessions" name="sessions">
+                            <field name="session_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="start_datetime"/>
+                                    <field name="duration" widget="float_time"/>
+                                    <field name="seats"/>
+                                    <field name="taken_seats" widget="progressbar"/>
+                                </list>
+                            </field>
+                        </page>
 
-                    <group>
-                        <field name="description"/>
-                    </group>
+                        <!-- Tab 2: Enrolled Students -->
+                        <page string="Enrolled Students" name="enrolled_students">
+                            <field name="enrollment_ids" readonly="1">
+                                <list string="Enrolled Students">
+                                    <field name="student_id"/>
+                                    <field name="session_id"/>
+                                    <field name="enrollment_date"/>
+                                    <field name="status" widget="badge" 
+                                           decoration-success="status == 'completed'" 
+                                           decoration-info="status == 'active'" 
+                                           decoration-muted="status == 'cancelled'"/>
+                                </list>
+                            </field>
+                        </page>
+
+                        <!-- Tab 3: Syllabus -->
+                        <page string="Syllabus &amp; Details" name="description">
+                            <field name="description" placeholder="Write course overview, prerequisites, and learning objectives..."/>
+                        </page>
+                    </notebook>
                 </sheet>
             </form>
         </field>

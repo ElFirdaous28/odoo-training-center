@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+
+        <!-- ================= 1. TRAINERS ================= -->
+        <record id="trainer_1" model="training.trainer">
+            <field name="name">Nova Sterling</field>
+            <field name="email">nova.sterling@codex-academy.internal</field>
+            <field name="phone">+1 555-0182</field>
+            <field name="specialization">Full Stack Web (React, Node.js, Express)</field>
+            <field name="active">True</field>
+        </record>
+
+        <record id="trainer_2" model="training.trainer">
+            <field name="name">Rowan Vance</field>
+            <field name="email">rowan.vance@codex-academy.internal</field>
+            <field name="phone">+1 555-0149</field>
+            <field name="specialization">Python, Odoo Architecture &amp; ORM</field>
+            <field name="active">True</field>
+        </record>
+
+        <record id="trainer_3" model="training.trainer">
+            <field name="name">Orion Blake</field>
+            <field name="email">orion.blake@codex-academy.internal</field>
+            <field name="phone">+1 555-0199</field>
+            <field name="specialization">DevOps, Docker &amp; CI/CD Pipelines</field>
+            <field name="active">True</field>
+        </record>
+
+        <record id="trainer_4" model="training.trainer">
+            <field name="name">Lyra Montgomery</field>
+            <field name="email">lyra.m@codex-academy.internal</field>
+            <field name="phone">+1 555-0131</field>
+            <field name="specialization">UI/UX Systems &amp; Frontend Prototyping</field>
+            <field name="active">False</field>
+        </record>
+
+        <!-- ================= 2. STUDENTS ================= -->
+        <record id="student_1" model="training.student">
+            <field name="name">Aria Thorne</field>
+            <field name="email">aria.thorne@simulated-mail.test</field>
+            <field name="phone">+1 555-0211</field>
+            <field name="birth_date">2001-05-14</field>
+            <field name="active">True</field>
+        </record>
+
+        <record id="student_2" model="training.student">
+            <field name="name">Kaelen Cross</field>
+            <field name="email">kaelen.cross@simulated-mail.test</field>
+            <field name="phone">+1 555-0212</field>
+            <field name="birth_date">1999-10-22</field>
+            <field name="active">True</field>
+        </record>
+
+        <record id="student_3" model="training.student">
+            <field name="name">Mirei Solis</field>
+            <field name="email">mirei.solis@simulated-mail.test</field>
+            <field name="phone">+1 555-0213</field>
+            <field name="birth_date">2002-08-03</field>
+            <field name="active">True</field>
+        </record>
+
+        <record id="student_4" model="training.student">
+            <field name="name">Dorian Vale</field>
+            <field name="email">dorian.vale@simulated-mail.test</field>
+            <field name="phone">+1 555-0214</field>
+            <field name="birth_date">2000-01-19</field>
+            <field name="active">True</field>
+        </record>
+
+        <record id="student_5" model="training.student">
+            <field name="name">Seren Mercer</field>
+            <field name="email">seren.mercer@simulated-mail.test</field>
+            <field name="phone">+1 555-0215</field>
+            <field name="birth_date">1998-11-30</field>
+            <field name="active">True</field>
+        </record>
+
+        <record id="student_6" model="training.student">
+            <field name="name">Caspian Reed</field>
+            <field name="email">caspian.reed@simulated-mail.test</field>
+            <field name="phone">+1 555-0216</field>
+            <field name="birth_date">2003-04-09</field>
+            <field name="active">True</field>
+        </record>
+
+        <!-- ================= 3. COURSES ================= -->
+        <record id="course_fullstack" model="training.course">
+            <field name="name">Full Stack JavaScript Engineering</field>
+            <field name="duration">120</field>
+            <field name="trainer_id" ref="trainer_1" />
+            <field name="description">Modern application development with React, Node.js, REST APIs,
+                and database modeling.</field>
+            <field name="active">True</field>
+        </record>
+
+        <record id="course_odoo" model="training.course">
+            <field name="name">ERP Architecture &amp; Custom Modules</field>
+            <field name="duration">80</field>
+            <field name="trainer_id" ref="trainer_2" />
+            <field name="description">Core ERP architecture: models, relational domains, XML views,
+                security rules, and workflows.</field>
+            <field name="active">True</field>
+        </record>
+
+        <record id="course_devops" model="training.course">
+            <field name="name">Docker Infrastructure &amp; Automation</field>
+            <field name="duration">40</field>
+            <field name="trainer_id" ref="trainer_3" />
+            <field name="description">Container packaging, service orchestration, deployment
+                workflows, and Linux server operations.</field>
+            <field name="active">True</field>
+        </record>
+
+        <!-- ================= 4. SESSIONS ================= -->
+        <record id="session_fs_spring" model="training.session">
+            <field name="name">JS-Workshop: Advanced React &amp; State</field>
+            <field name="course_id" ref="course_fullstack" />
+            <field name="trainer_id" ref="trainer_1" />
+            <field name="start_datetime">2026-09-10 09:00:00</field>
+            <field name="end_datetime">2026-09-10 13:00:00</field>
+            <field name="seats">5</field>
+        </record>
+
+        <record id="session_odoo_fall" model="training.session">
+            <field name="name">ERP-Lab: ORM Queries &amp; Custom Models</field>
+            <field name="course_id" ref="course_odoo" />
+            <field name="trainer_id" ref="trainer_2" />
+            <field name="start_datetime">2026-09-12 14:00:00</field>
+            <field name="end_datetime">2026-09-12 18:00:00</field>
+            <field name="seats">6</field>
+        </record>
+
+        <record id="session_ops_weekend" model="training.session">
+            <field name="name">OPS-HandsOn: Dockerizing Fullstack Apps</field>
+            <field name="course_id" ref="course_devops" />
+            <field name="trainer_id" ref="trainer_3" />
+            <field name="start_datetime">2026-09-19 10:00:00</field>
+            <field name="end_datetime">2026-09-19 16:00:00</field>
+            <field name="seats">10</field>
+        </record>
+
+        <record id="session_odoo_winter" model="training.session">
+            <field name="name">ERP-Seminar: Building Custom OWL Dashboards</field>
+            <field name="course_id" ref="course_odoo" />
+            <field name="trainer_id" ref="trainer_2" />
+            <field name="start_datetime">2026-10-02 09:30:00</field>
+            <field name="end_datetime">2026-10-02 12:30:00</field>
+            <field name="seats">8</field>
+        </record>
+
+        <!-- ================= 5. ENROLLMENTS ================= -->
+        <record id="enr_fs_1" model="training.enrollment">
+            <field name="student_id" ref="student_1" />
+            <field name="session_id" ref="session_fs_spring" />
+            <field name="enrollment_date">2026-02-10</field>
+            <field name="status">completed</field>
+        </record>
+
+        <record id="enr_fs_2" model="training.enrollment">
+            <field name="student_id" ref="student_2" />
+            <field name="session_id" ref="session_fs_spring" />
+            <field name="enrollment_date">2026-02-11</field>
+            <field name="status">completed</field>
+        </record>
+
+        <record id="enr_fs_3" model="training.enrollment">
+            <field name="student_id" ref="student_3" />
+            <field name="session_id" ref="session_fs_spring" />
+            <field name="enrollment_date">2026-02-12</field>
+            <field name="status">completed</field>
+        </record>
+
+        <record id="enr_fs_4" model="training.enrollment">
+            <field name="student_id" ref="student_4" />
+            <field name="session_id" ref="session_fs_spring" />
+            <field name="enrollment_date">2026-02-13</field>
+            <field name="status">completed</field>
+        </record>
+
+        <record id="enr_fs_5" model="training.enrollment">
+            <field name="student_id" ref="student_5" />
+            <field name="session_id" ref="session_fs_spring" />
+            <field name="enrollment_date">2026-02-14</field>
+            <field name="status">completed</field>
+        </record>
+
+        <record id="enr_erp_1" model="training.enrollment">
+            <field name="student_id" ref="student_3" />
+            <field name="session_id" ref="session_odoo_fall" />
+            <field name="enrollment_date">2026-09-01</field>
+            <field name="status">active</field>
+        </record>
+
+        <record id="enr_erp_2" model="training.enrollment">
+            <field name="student_id" ref="student_4" />
+            <field name="session_id" ref="session_odoo_fall" />
+            <field name="enrollment_date">2026-09-02</field>
+            <field name="status">active</field>
+        </record>
+
+        <record id="enr_erp_3" model="training.enrollment">
+            <field name="student_id" ref="student_6" />
+            <field name="session_id" ref="session_odoo_fall" />
+            <field name="enrollment_date">2026-09-03</field>
+            <field name="status">active</field>
+        </record>
+
+        <record id="enr_erp_cancelled" model="training.enrollment">
+            <field name="student_id" ref="student_2" />
+            <field name="session_id" ref="session_odoo_fall" />
+            <field name="enrollment_date">2026-08-25</field>
+            <field name="status">cancelled</field>
+        </record>
+
+        <record id="enr_ops_1" model="training.enrollment">
+            <field name="student_id" ref="student_1" />
+            <field name="session_id" ref="session_ops_weekend" />
+            <field name="enrollment_date">2026-09-05</field>
+            <field name="status">active</field>
+        </record>
+
+    </data>
+</odoo>
